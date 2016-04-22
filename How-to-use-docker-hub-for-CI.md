@@ -57,7 +57,7 @@ After modifying files in that container, open up **another** Docker Quickstart T
   $ docker commit da1b0c5ff16f ydktest/confd
   sha256:a11ab3b501deb048fa616ce08abdbdead5cdbbaeb1f558c477bfb946c6f0fbf8
 ```
-And push your changes to docker hub(a docker hub account is required):
+And push your changes to docker hub(a docker hub account is required and you need to be added to the ydkdev team. Please contact [Xiaoqin](https://github.com/psykokwak4) if you need to be added):
 ```bash
   $ docker login --username=yourhubusername --email=youremail@company.com
   Password:
