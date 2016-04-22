@@ -80,7 +80,7 @@ Copy those files to `/root/confd/etc/confd`. It is recommended to copy those fxs
 
 ## To add/modify the different YDK tests
 
-Open the file in an editor (example: ```vi /root/confd_install_ydktest.sh```) and edit the below lines to add/modify any build-time tests and/or run-time sanity tests:
+Open the test script file in an editor when logged on to the container (example: ```vi /root/confd_all.sh```) and edit the below lines to add/modify any build-time tests and/or run-time sanity tests:
 ```
 # test scripts for ydktest
 python generate.py --profile profiles/test/ydktest.json --python --no-doc --verbose
