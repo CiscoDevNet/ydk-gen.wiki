@@ -12,9 +12,9 @@ python:
 before_install:
     - docker pull ydkdev/confd
 script:
-    - docker run ydkdev/confd /bin/bash -c './root/confd_install_ydktest.sh'
+    - docker run ydkdev/confd /root/confd_all.sh -r https://github.com/$TRAVIS_REPO_SLUG.git -b $TRAVIS_BRANCH
 ```
-When commits and pull requests come in, the travis ci worker will pull the image from docker hub repository [ydkdev/confd](https://hub.docker.com/r/ydkdev/confd/), create and run the script /root/confd_install_ydktest.sh in a container based on this image.
+When commits and pull requests come in, the travis ci worker will pull the image from docker hub repository [ydkdev/confd](https://hub.docker.com/r/ydkdev/confd/), create and run the script `/root/confd_all.sh` in a container based on this image.
 
 ## How to modify docker image
 A [docker hub](https://hub.docker.com/) account is needed to push changes to existing preconfigured [image](https://hub.docker.com/r/ydkdev/confd/) hosted on docker hub. 
