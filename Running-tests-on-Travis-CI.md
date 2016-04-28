@@ -1,4 +1,29 @@
-# Sanity Tests with docker/confd
+
+# To add/modify Travis CI sanity tests
+
+Open the travis CI test script in an editor from the cloned ydk-gen repo (example: ```vi ydk-gen/test/travis_ci.sh```) and edit the below lines to add/modify any build-time tests and/or run-time sanity tests:
+```
+# sanity tests
+function run_sanity_tests {
+    virtualenv myenv
+    source myenv/bin/activate
+    pip install gen-api/python/dist/ydk-0.4.0.tar.gz
+    source gen-api/python/env.sh
+    cd gen-api/python
+    run_test python tests/test_sanity_codec.py
+    run_test python tests/test_sanity_types.py
+    run_test python tests/test_sanity_filters.py
+    run_test python tests/test_sanity_levels.py
+    run_test python tests/test_sanity_filter_read.py
+    run_test python tests/test_sanity_netconf.py
+    run_test python tests/test_sanity_rpc.py
+    cd ydk/tests
+    run_test python import_tests.py
+}
+```
+
+# Background
+## Sanity Tests with docker/confd
 Travis CI has docker service, which could be used along with free version of [confd](https://developer.cisco.com/site/confD/downloads/) to provide a sandbox like environment. And we can use this combination to replace the testVM/netsim environment used in gitlab. We can push the preconfigured docker image to docker hub and pull them when running test ci.
 
 In an example travis.yml:
@@ -77,26 +102,3 @@ To compile yang model with deviation, use:
   $ confdc -c example.yang --deviation example-devaition.yang --deviation example-deviation-1.yang
 ```
 Copy those files to `/root/confd/etc/confd`. It is recommended to copy those fxs files at run time , for example(in `/root/confd_install_ydktest.sh`), instead of pushing changes to docker hub. So the image is kept clean. 
-
-# To add/modify Travis CI sanity tests
-
-Open the travis CI test script in an editor from the cloned ydk-gen repo (example: ```vi ydk-gen/test/travis_ci.sh```) and edit the below lines to add/modify any build-time tests and/or run-time sanity tests:
-```
-# sanity tests
-function run_sanity_tests {
-    virtualenv myenv
-    source myenv/bin/activate
-    pip install gen-api/python/dist/ydk-0.4.0.tar.gz
-    source gen-api/python/env.sh
-    cd gen-api/python
-    run_test python tests/test_sanity_codec.py
-    run_test python tests/test_sanity_types.py
-    run_test python tests/test_sanity_filters.py
-    run_test python tests/test_sanity_levels.py
-    run_test python tests/test_sanity_filter_read.py
-    run_test python tests/test_sanity_netconf.py
-    run_test python tests/test_sanity_rpc.py
-    cd ydk/tests
-    run_test python import_tests.py
-}
-```
