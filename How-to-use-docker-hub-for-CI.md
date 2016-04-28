@@ -80,7 +80,7 @@ Copy those files to `/root/confd/etc/confd`. It is recommended to copy those fxs
 
 # To add/modify Travis CI sanity tests
 
-Open the travis CI test script in an editor from the cloned ydk-gen repo (example: ```vi ydk-gen/test/ydk_travis_ci.sh```) and edit the below lines to add/modify any build-time tests and/or run-time sanity tests:
+Open the travis CI test script in an editor from the cloned ydk-gen repo (example: ```vi ydk-gen/test/travis_ci.sh```) and edit the below lines to add/modify any build-time tests and/or run-time sanity tests:
 ```
 # sanity tests
 function run_sanity_tests {
