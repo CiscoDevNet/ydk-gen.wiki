@@ -36,7 +36,6 @@ YDK-CPlusPlus/ydk-cplusplus or YDK-Cpp/ydk-cpp. Any other ideas ?
 
 ### Groupings
  - One idea is to model groupings as C++ macros and use them as macro invocations wherever needed
- - [Here is an example of how this could look like](http://gitlab.cisco.com/abhirame/ydk-cplusplus/blob/master/ydk/models_grouping/bgp/bgp.h)
 
 ### Leaf and leaf-list
  - Leaf is modeled as a member variable of the classes
@@ -80,7 +79,5 @@ YDK-CPlusPlus/ydk-cplusplus or YDK-Cpp/ydk-cpp. Any other ideas ?
 - Promote the use of C++11 ```unique_ptr``` which takes care of memory management to allocate memory
 
 ## Git repo
- - Some hand-written YDK C++ bindings are available at: http://gitlab.cisco.com/abhirame/ydk-cplusplus/tree/master
- - I have [gone with non-nested classes](http://gitlab.cisco.com/abhirame/ydk-cplusplus/blob/master/ydk/models/bgp/bgp.h) in this draft
- - Included is how [using macros for groupings would look like](http://gitlab.cisco.com/abhirame/ydk-cplusplus/blob/master/ydk/models_grouping/bgp/bgp.h)
+ - Some hand-written YDK C++ bindings are available at:
  - Please add any comments or suggestions to the code directly or as comments on this issue
