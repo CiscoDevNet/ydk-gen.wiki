@@ -1,13 +1,13 @@
 # YDK multi-language binding proposal
 
  - [Background](#background)
- - [Possible solutions](#Possible-solutions)
-   - [Use ncclient](#Use-ncclient)
-   - [Write transport providers in each language](#Write-transport-providers-in-each-language)
-   - [Implement core in C++ and have other languages wrap around it](#Implement-core-in-C++-and-have-other-languages-wrap-around-it)
- - [Use case for YDK app based on language bindings](#Use-case-for-YDK-app-based-on-language-bindings)
- - [Use case for C++ app talking directly to YDK path interface](#Use-case-for-C++-app-talking-directly-to-YDK-path-interface)
- - [YDK C++ core details](#YDK-C++-core-details)
+ - [Possible solutions](#possible-solutions)
+   - [Use ncclient](#use-ncclient)
+   - [Write transport providers in each language](#write-transport-providers-in-each-language)
+   - [Implement core in C++ and have other languages wrap around it](#implement-core-in-c-and-have-other-languages-wrap-around-it)
+ - [Use case for YDK app based on language bindings](#use-case-for-ydk-app-based-on-language-bindings)
+ - [Use case for C++ app talking directly to YDK path interface](#use-case-for-c-app-talking-directly-to-ydk-path-interface)
+ - [YDK C++ core details](#ydk-c-core-details)
 
 ## Background
 ![ydk-py](http://i.imgur.com/ET5dsY1.jpg)
