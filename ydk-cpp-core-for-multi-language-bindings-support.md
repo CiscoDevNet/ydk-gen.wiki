@@ -1,5 +1,14 @@
 # YDK multi-language binding proposal
 
+ - [Background](#background)
+ - [Possible solutions](#Possible solutions)
+   - [Use ncclient](#Use ncclient)
+   - [Write transport providers in each language](#Write transport providers in each language)
+   - [Implement core in C++ and have other languages wrap around it](#Implement core in C++ and have other languages wrap around it)
+ - [Use case for YDK app based on language bindings](#Use case for YDK app based on language bindings)
+ - [Use case for C++ app talking directly to YDK path interface](#Use case for C++ app talking directly to YDK path interface)
+ - [YDK C++ core details](#YDK C++ core details)
+
 ## Background
 ![ydk-py](http://i.imgur.com/ET5dsY1.jpg)
 The above diagram is the current architecture of YDK-Py. Currently, YDK only supports python bindings for modeling data. For establishing sessions with the device and for transporting the encoded payload, YDK relies on ncclient, a python Netconf client. However, there is a need to support additional language bindings, like C++ and Ruby. However, we might not want to create new Netconf clients in different languages, like Ruby and C++. Similarly, if we were to support other protocols like gRPC in the future, we might not want to create gRPC clients in Ruby, C++ etc. To avoid this duplication and for YDK to be a high performance framework, which can support multiple language bindings, we consider a few possible solutions below.
