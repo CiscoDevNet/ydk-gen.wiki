@@ -1,5 +1,7 @@
 # YDK multi-language binding proposal
 
+Issue to track this proposal is [here](https://github.com/CiscoDevNet/ydk-gen/issues/118).
+
  - [Background](#background)
  - [Possible solutions](#possible-solutions)
    - [Use ncclient](#use-ncclient)
