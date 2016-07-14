@@ -45,7 +45,7 @@ When commits and pull requests come in, the travis ci worker will pull the image
 A [docker hub](https://hub.docker.com/) account is needed to push changes to existing preconfigured [image](https://hub.docker.com/r/ydkdev/confd/) hosted on docker hub. 
 
 ### Install docker and pull the image
-For OSX, please follow this [tutorial](https://docs.docker.com/mac/step_one/).
+For OSX, please follow this [tutorial](https://docs.docker.com/docker-for-mac/).
 Note: docker will have timeout issue when using along with cisco anyconnect.
 
 Open up a Dokcer Quickstart Terminal, it will take a few minutes for initializing:
